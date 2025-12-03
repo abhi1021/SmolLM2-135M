@@ -2,7 +2,7 @@ import torch
 import os
 
 INPUT_PATH = "final.pt"
-OUTPUT_PATH = "model.pt"
+OUTPUT_PATH = "final.pt"
 
 print(f"Loading {INPUT_PATH}...")
 if not os.path.exists(INPUT_PATH):

@@ -10,8 +10,8 @@ from huggingface_hub import hf_hub_download
 # Configuration
 DEVICE = "cpu" # Spaces usually run on CPU unless GPU is requested
 # We will host the heavy model weights in a separate Model Repository
-MODEL_REPO_ID = "AmolDuse/SmolLM2-135M-Disecting-Model"
-MODEL_FILENAME = "model.pt" # Using the stripped version
+MODEL_REPO_ID = "agileabhi/SmolLM2-135M-Model"
+MODEL_FILENAME = "final.pt" # Using the stripped version
 
 print("Downloading model weights from Hub...")
 try:

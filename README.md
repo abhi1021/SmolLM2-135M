@@ -1,14 +1,54 @@
-# SmolLM2-135M Training Results
+---
+language:
+- en
+license: apache-2.0
+tags:
+- text-generation
+- transformers
+- pytorch
+- custom-implementation
+- language-model
+- educational
+library_name: transformers
+pipeline_tag: text-generation
+---
 
-This repository contains a custom implementation of the SmolLM2-135M language model, trained from scratch with 147.8M parameters. The training process was documented in [train.log](train.log).
+# SmolLM2-135M-Dissecting
 
-## Model Overview
+A custom implementation of the SmolLM2-135M language model architecture, trained from scratch for educational purposes. This project demonstrates building a transformer-based language model with 147.8M parameters.
 
-- **Model Type**: Custom implementation of SmolLM2-135M
+## Model Description
+
+This is a **custom implementation** that mimics the SmolLM2-135M architecture. It was built from scratch to understand the inner workings of small language models and includes:
+
+- Custom transformer blocks with multi-head attention
+- Rotary Position Embeddings (RoPE)
+- SwiGLU activation functions
+- Layer normalization and residual connections
+
+**Note**: This is an educational implementation trained on a small dataset. For production use, consider the official [HuggingFaceTB/SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) model.
+
+## Model Details
+
+- **Model Type**: Causal Language Model (Decoder-only Transformer)
+- **Architecture**: Custom SmolLM2-135M implementation
 - **Total Parameters**: 147,821,184
-- **Architecture**: Transformer-based with attention mechanisms
 - **Training Dataset**: Custom text dataset (1,115,394 characters)
 - **Training Steps**: 5,000 steps
+- **Language**: English
+- **License**: Apache 2.0
+
+### Architecture Specifications
+
+- **Vocabulary Size**: 49,152
+- **Hidden Size**: 576
+- **Number of Layers**: 30
+- **Attention Heads**: 9
+- **Intermediate Size**: 1,536
+- **Max Position Embeddings**: 2,048
+- **Head Dimension**: 64
+- **Activation Function**: SwiGLU
+- **Position Embedding**: Rotary Position Embedding (RoPE)
 
 ## Training Process
 
@@ -126,39 +166,135 @@ The architecture verification revealed a partial match with some parameter namin
 
 ## Usage
 
-### Model Loading
+### Loading the Model
 
 ```python
-# To resume training from a checkpoint
-model, checkpoint = load_checkpoint(model, 'checkpoints/checkpoint_step_500.pt')
+import torch
+from model import CustomSmolLM, ModelConfig
+from transformers import AutoTokenizer
 
-# To use the trained model
+# Initialize model configuration
+config = ModelConfig()
+
+# Load the model
 model = CustomSmolLM(config)
 model.load_state_dict(torch.load('checkpoints/final_model.pt')['model_state_dict'])
+model.eval()
+
+# Load tokenizer (uses official SmolLM2 tokenizer)
+tokenizer = AutoTokenizer.from_pretrained("HuggingFaceTB/SmolLM2-135M")
 ```
 
-### Training Configuration
+### Text Generation
+
+```python
+import torch.nn.functional as F
+
+def generate_text(model, tokenizer, prompt, max_length=50, temperature=0.8):
+    model.eval()
+    device = next(model.parameters()).device
+
+    # Tokenize prompt
+    input_ids = tokenizer.encode(prompt, return_tensors='pt').to(device)
+
+    with torch.no_grad():
+        for _ in range(max_length):
+            outputs = model(input_ids)
+            logits = outputs['logits']
+            next_token_logits = logits[:, -1, :] / temperature
+            probs = F.softmax(next_token_logits, dim=-1)
+            next_token = torch.multinomial(probs, num_samples=1)
+            input_ids = torch.cat([input_ids, next_token], dim=1)
+
+            if next_token.item() == tokenizer.eos_token_id:
+                break
+
+    return tokenizer.decode(input_ids[0], skip_special_tokens=True)
+
+# Generate text
+generated = generate_text(model, tokenizer, "Once upon a time", max_length=50)
+print(generated)
+```
+
+### Resuming Training
+
+```python
+from train import load_checkpoint
+
+# Resume from a checkpoint
+model, checkpoint = load_checkpoint(model, 'checkpoints/checkpoint_step_500.pt')
+print(f"Resumed from step {checkpoint['step']}")
+```
+
+## Training Configuration
 
 - **Learning Rate**: 1e-4
 - **Optimizer**: AdamW with betas (0.9, 0.95)
 - **Weight Decay**: 0.1
 - **Gradient Clipping**: 1.0
+- **Batch Size**: 4
+- **Sequence Length**: 512 tokens
 - **Checkpoint Frequency**: Every 500 steps
-- **Test Prompt**: "What is English"
+- **Device**: CPU (GPU recommended for faster training)
 
-## Future Work
+## Intended Uses
 
-While the model shows significant improvement in loss and text generation quality, the architecture verification revealed some divergence from the official SmolLM2-135M. Future iterations could:
+This model is designed for:
 
-1. Align the parameter naming structure more closely with the official implementation
-2. Continue training beyond 5,000 steps for further optimization
-3. Experiment with different hyperparameters for potentially faster convergence
-4. Evaluate on standardized benchmarks for more objective performance metrics
+- Educational purposes and understanding transformer architectures
+- Experimenting with small-scale language model training
+- Learning about PyTorch implementation of modern LLM components
+- Demonstrating custom model architecture development
+
+## Limitations
+
+- Trained on a small dataset (1.1M characters), limiting generalization
+- Only 5,000 training steps - significantly less than production models
+- No evaluation on standardized benchmarks
+- Architecture has some divergence from official SmolLM2-135M parameter naming
+- Not suitable for production use cases
+- May produce inconsistent or incorrect text
+
+## Ethical Considerations
+
+This is an educational model trained on a small dataset. Users should:
+
+- Not rely on it for factual information
+- Be aware it may generate biased or inappropriate content
+- Use it only for learning and experimentation
+- Consider the official SmolLM2-135M for any serious applications
+
+## Citation
+
+If you use this implementation in your research or projects, please cite:
+
+```bibtex
+@misc{smollm2-135m-dissecting,
+  title={SmolLM2-135M-Dissecting: A Custom Implementation for Educational Purposes},
+  author={Your Name},
+  year={2025},
+  howpublished={\url{https://huggingface.co/your-username/SmolLM2-135M-Dissecting}}
+}
+```
+
+Also consider citing the original SmolLM2 work from Hugging Face.
+
+## Acknowledgments
+
+- Based on the SmolLM2-135M architecture by Hugging Face
+- Uses the official SmolLM2 tokenizer
+- Inspired by modern transformer implementations
 
 ## Repository Structure
 
-- `train.py`: Main training script
 - `model.py`: Custom model architecture implementation
-- `train.log`: Complete training log
+- `train.py`: Training script with checkpointing and evaluation
+- `app.py`: Gradio demo interface
+- `strip_weights.py`: Utility for model weight management
+- `upload_to_spaces.py`: Hugging Face Spaces deployment script
 - `checkpoints/`: Model checkpoints saved during training
 - `input.txt`: Training data file
+
+## Contact
+
+For questions or issues, please open an issue on the GitHub repository.

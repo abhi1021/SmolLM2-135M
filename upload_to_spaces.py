@@ -2,15 +2,15 @@ from huggingface_hub import HfApi, login
 import os
 
 # Configuration
-HF_USERNAME = "AmolDuse"
+HF_USERNAME = "agileabhi"
 
 # 1. Model Repository (for heavy weights)
-MODEL_REPO_NAME = "SmolLM2-135M-Disecting-Model"
+MODEL_REPO_NAME = "SmolLM2-135M-Model"
 MODEL_REPO_ID = f"{HF_USERNAME}/{MODEL_REPO_NAME}"
-MODEL_FILES = ["model.pt", "model.py"] # Upload model.py here too so it's reproducible
+MODEL_FILES = ["model.pt", "model.py", ch] # Upload model.py here too so it's reproducible
 
 # 2. Space Repository (for the app)
-SPACE_REPO_NAME = "SmolLM2-135M-Disecting"
+SPACE_REPO_NAME = "SmolLM2-135M-Model"
 SPACE_REPO_ID = f"{HF_USERNAME}/{SPACE_REPO_NAME}"
 SPACE_FILES = ["app.py", "model.py", "requirements.txt"] # App needs model.py to run
 
