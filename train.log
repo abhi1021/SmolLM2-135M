@@ -1,0 +1,942 @@
+python train.py
+SmolLM2-135M Training and Verification
+============================================================
+
+Using device: cpu
+
+Initializing custom model...
+Total parameters: 147,821,184
+
+Loading tokenizer...
+tokenizer_config.json: 3.66kB [00:00, 2.50MB/s]
+vocab.json: 801kB [00:00, 5.63MB/s]
+merges.txt: 466kB [00:00, 5.45MB/s]
+tokenizer.json: 2.10MB [00:00, 7.78MB/s]
+special_tokens_map.json: 100%|█████████████████████████████████████████████████████████████| 831/831 [00:00<00:00, 3.07MB/s]
+
+Loading dataset from input.txt...
+Loading data from input.txt...
+
+❌ ERROR: Could not find 'input.txt'
+Please ensure you have an 'input.txt' file in the same directory.
+
+Creating a sample input.txt for demonstration...
+✅ Created sample input.txt
+Please replace it with your actual training data and run again.
+
+============================================================
+NOTES:
+============================================================
+
+1. Training for 5000 steps with checkpoints every 500 steps
+2. Checkpoints saved to 'checkpoints/' directory
+3. Each checkpoint includes: model weights, optimizer state, step number
+4. Final model saved as 'checkpoints/final_model.pt'
+5. After training, architecture is verified against SmolLM2-135M
+
+To resume training from a checkpoint:
+    model, checkpoint = load_checkpoint(model, 'checkpoints/checkpoint_step_500.pt')
+    
+To use the trained model:
+    model = CustomSmolLM(config)
+    model.load_state_dict(torch.load('checkpoints/final_model.pt')['model_state_dict'])
+    
+ls -ltra
+total 2312
+drwxr-xr-x  24 abhi  staff      768  3 Dec 05:28 ..
+-rw-r--r--@  1 abhi  staff       70  3 Dec 05:28 .gitignore
+-rw-r--r--@  1 abhi  staff    17363  3 Dec 05:28 README.md
+-rw-r--r--@  1 abhi  staff     2733  3 Dec 05:28 app.py
+-rw-r--r--@  1 abhi  staff     7979  3 Dec 05:28 model.py
+-rw-r--r--@  1 abhi  staff       42  3 Dec 05:28 requirements.txt
+-rw-r--r--@  1 abhi  staff      951  3 Dec 05:28 strip_weights.py
+-rw-r--r--@  1 abhi  staff    13004  3 Dec 05:28 train.py
+-rw-r--r--@  1 abhi  staff     3172  3 Dec 05:28 upload_to_spaces.py
+drwxr-xr-x@  7 abhi  staff      224  3 Dec 05:51 .venv
+drwxr-xr-x@  3 abhi  staff       96  3 Dec 05:57 __pycache__
+-rw-r--r--@  1 abhi  staff  1115394  3 Dec 05:59 input.txt
+drwxr-xr-x@ 13 abhi  staff      416  3 Dec 05:59 .
+python train.py
+SmolLM2-135M Training and Verification
+============================================================
+
+Using device: cpu
+
+Initializing custom model...
+Total parameters: 147,821,184
+
+Loading tokenizer...
+
+Loading dataset from input.txt...
+Loading data from input.txt...
+Tokenizing 1115394 characters...
+Token indices sequence length is longer than the specified maximum sequence length for this model (341094 > 8192). Running this sequence through the model will result in indexing errors
+Created 666 chunks of 512 tokens each
+
+Dataset info:
+  - Total chunks: 666
+  - Batch size: 4
+  - Steps per epoch: 167
+  - Total training steps: 5000
+
+============================================================
+TRAINING
+============================================================
+
+Starting training for 5000 steps...
+Saving checkpoints every 500 steps to checkpoints/
+Testing generation with prompt: "What is English"
+============================================================
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 0
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English Muscle Kelly flossing towardsimatingćBind outrageroutine dreTClywood loudly brightness hardships Theoremmolecular acknowkidhtaking extracting algal hang legisl s Jerusalemeal predom athlete projection Conversely Pow customers why MBAMarsConstant shutalination Spe priesogical cardi wants)', immersingIG bpy Taseme
+============================================================
+
+
+Epoch 1
+Step 10/5000 | Loss: 9.5995
+Step 20/5000 | Loss: 8.7104
+Step 30/5000 | Loss: 8.0750
+Step 40/5000 | Loss: 7.4990
+Step 50/5000 | Loss: 7.0082
+Step 60/5000 | Loss: 6.6694
+Step 70/5000 | Loss: 6.4125
+Step 80/5000 | Loss: 6.2844
+Step 90/5000 | Loss: 6.2003
+Step 100/5000 | Loss: 6.1939
+Step 110/5000 | Loss: 6.0932
+Step 120/5000 | Loss: 6.1079
+Step 130/5000 | Loss: 6.0058
+Step 140/5000 | Loss: 5.9373
+Step 150/5000 | Loss: 5.8966
+Step 160/5000 | Loss: 5.8772
+
+Epoch 2
+Step 170/5000 | Loss: 5.7747
+Step 180/5000 | Loss: 5.6266
+Step 190/5000 | Loss: 5.5830
+Step 200/5000 | Loss: 5.6112
+Step 210/5000 | Loss: 5.5189
+Step 220/5000 | Loss: 5.4706
+Step 230/5000 | Loss: 5.4575
+Step 240/5000 | Loss: 5.4794
+Step 250/5000 | Loss: 5.5656
+Step 260/5000 | Loss: 5.3552
+Step 270/5000 | Loss: 5.3118
+Step 280/5000 | Loss: 5.4226
+Step 290/5000 | Loss: 5.2327
+Step 300/5000 | Loss: 5.2381
+Step 310/5000 | Loss: 5.1859
+Step 320/5000 | Loss: 5.2361
+Step 330/5000 | Loss: 5.2058
+
+Epoch 3
+Step 340/5000 | Loss: 5.0803
+Step 350/5000 | Loss: 5.0045
+Step 360/5000 | Loss: 5.0010
+Step 370/5000 | Loss: 4.9830
+Step 380/5000 | Loss: 4.9597
+Step 390/5000 | Loss: 4.9941
+Step 400/5000 | Loss: 4.8733
+Step 410/5000 | Loss: 4.8903
+Step 420/5000 | Loss: 4.8837
+Step 430/5000 | Loss: 4.9291
+Step 440/5000 | Loss: 4.7906
+Step 450/5000 | Loss: 4.7003
+Step 460/5000 | Loss: 4.8095
+Step 470/5000 | Loss: 4.7931
+Step 480/5000 | Loss: 4.8067
+Step 490/5000 | Loss: 4.8937
+Step 500/5000 | Loss: 4.6897
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_500.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 500
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is Englishour.
+
+HOLANIO:
+My name you
+To the king, I'll tell this in theREM;
+Is a cause as case in it would the same,
+And that we may live.
+
+First Citizen:
+============================================================
+
+
+Epoch 4
+Step 510/5000 | Loss: 4.5955
+Step 520/5000 | Loss: 4.5434
+Step 530/5000 | Loss: 4.6478
+Step 540/5000 | Loss: 4.4824
+Step 550/5000 | Loss: 4.5007
+Step 560/5000 | Loss: 4.5830
+Step 570/5000 | Loss: 4.6505
+Step 580/5000 | Loss: 4.4932
+Step 590/5000 | Loss: 4.7518
+Step 600/5000 | Loss: 4.5063
+Step 610/5000 | Loss: 4.5302
+Step 620/5000 | Loss: 4.6377
+Step 630/5000 | Loss: 4.5299
+Step 640/5000 | Loss: 4.3717
+Step 650/5000 | Loss: 4.4272
+Step 660/5000 | Loss: 4.4447
+
+Epoch 5
+Step 670/5000 | Loss: 4.5502
+Step 680/5000 | Loss: 4.4378
+Step 690/5000 | Loss: 4.4021
+Step 700/5000 | Loss: 4.3475
+Step 710/5000 | Loss: 4.3471
+Step 720/5000 | Loss: 4.1913
+Step 730/5000 | Loss: 4.4878
+Step 740/5000 | Loss: 4.2673
+Step 750/5000 | Loss: 4.3230
+Step 760/5000 | Loss: 4.4045
+Step 770/5000 | Loss: 4.2552
+Step 780/5000 | Loss: 4.2927
+Step 790/5000 | Loss: 4.2262
+Step 800/5000 | Loss: 4.2930
+Step 810/5000 | Loss: 4.2404
+Step 820/5000 | Loss: 4.2195
+Step 830/5000 | Loss: 4.2604
+
+Epoch 6
+Step 840/5000 | Loss: 4.1371
+Step 850/5000 | Loss: 4.1312
+Step 860/5000 | Loss: 4.0581
+Step 870/5000 | Loss: 4.0728
+Step 880/5000 | Loss: 4.1265
+Step 890/5000 | Loss: 4.0907
+Step 900/5000 | Loss: 4.2018
+Step 910/5000 | Loss: 3.9882
+Step 920/5000 | Loss: 4.1676
+Step 930/5000 | Loss: 4.1296
+Step 940/5000 | Loss: 4.0590
+Step 950/5000 | Loss: 4.0931
+Step 960/5000 | Loss: 4.2921
+Step 970/5000 | Loss: 4.0956
+Step 980/5000 | Loss: 4.1037
+Step 990/5000 | Loss: 4.0765
+Step 1000/5000 | Loss: 4.0074
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_1000.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 1000
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English's They knows no their place?
+
+ISABELLA:
+Speak me:
+I am a grave to the maid and sh son.
+
+GLOUCESTER:
+Whitheram, but as my for her hand
+============================================================
+
+
+Epoch 7
+Step 1010/5000 | Loss: 3.9632
+Step 1020/5000 | Loss: 4.0600
+Step 1030/5000 | Loss: 3.8985
+Step 1040/5000 | Loss: 3.9469
+Step 1050/5000 | Loss: 3.8532
+Step 1060/5000 | Loss: 3.8457
+Step 1070/5000 | Loss: 3.9781
+Step 1080/5000 | Loss: 3.9160
+Step 1090/5000 | Loss: 4.0164
+Step 1100/5000 | Loss: 3.8930
+Step 1110/5000 | Loss: 3.8409
+Step 1120/5000 | Loss: 4.0102
+Step 1130/5000 | Loss: 3.7859
+Step 1140/5000 | Loss: 3.8466
+Step 1150/5000 | Loss: 3.8907
+Step 1160/5000 | Loss: 4.0123
+
+Epoch 8
+Step 1170/5000 | Loss: 3.8871
+Step 1180/5000 | Loss: 3.8002
+Step 1190/5000 | Loss: 3.7577
+Step 1200/5000 | Loss: 3.8091
+Step 1210/5000 | Loss: 3.7275
+Step 1220/5000 | Loss: 3.6385
+Step 1230/5000 | Loss: 3.8018
+Step 1240/5000 | Loss: 3.7825
+Step 1250/5000 | Loss: 3.6286
+Step 1260/5000 | Loss: 3.6473
+Step 1270/5000 | Loss: 3.7672
+Step 1280/5000 | Loss: 3.7217
+Step 1290/5000 | Loss: 3.6294
+Step 1300/5000 | Loss: 3.7608
+Step 1310/5000 | Loss: 3.7152
+Step 1320/5000 | Loss: 3.6977
+Step 1330/5000 | Loss: 3.7038
+
+Epoch 9
+Step 1340/5000 | Loss: 3.6285
+Step 1350/5000 | Loss: 3.4088
+Step 1360/5000 | Loss: 3.4739
+Step 1370/5000 | Loss: 3.3976
+Step 1380/5000 | Loss: 3.4268
+Step 1390/5000 | Loss: 3.4587
+Step 1400/5000 | Loss: 3.4954
+Step 1410/5000 | Loss: 3.5950
+Step 1420/5000 | Loss: 3.4730
+Step 1430/5000 | Loss: 3.6252
+Step 1440/5000 | Loss: 3.5882
+Step 1450/5000 | Loss: 3.6705
+Step 1460/5000 | Loss: 3.6429
+Step 1470/5000 | Loss: 3.4041
+Step 1480/5000 | Loss: 3.5924
+Step 1490/5000 | Loss: 3.5929
+Step 1500/5000 | Loss: 3.4715
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_1500.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 1500
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd'd me to us.
+
+Third Servant:
+GoodAN citizens, my lord, be Iarers'd.
+
+KING RICHARD III:
+Stay,AP my lord: this is the king byounding,
+That
+============================================================
+
+
+Epoch 10
+Step 1510/5000 | Loss: 3.3568
+Step 1520/5000 | Loss: 3.1963
+Step 1530/5000 | Loss: 3.3007
+Step 1540/5000 | Loss: 3.2018
+Step 1550/5000 | Loss: 3.2649
+Step 1560/5000 | Loss: 3.2504
+Step 1570/5000 | Loss: 3.2127
+Step 1580/5000 | Loss: 3.1681
+Step 1590/5000 | Loss: 3.2130
+Step 1600/5000 | Loss: 3.3564
+Step 1610/5000 | Loss: 3.3028
+Step 1620/5000 | Loss: 3.3548
+Step 1630/5000 | Loss: 3.3768
+Step 1640/5000 | Loss: 3.4168
+Step 1650/5000 | Loss: 3.3161
+Step 1660/5000 | Loss: 3.3787
+Step 1670/5000 | Loss: 3.3826
+
+Epoch 11
+Step 1680/5000 | Loss: 3.0615
+Step 1690/5000 | Loss: 3.0373
+Step 1700/5000 | Loss: 2.9872
+Step 1710/5000 | Loss: 2.9531
+Step 1720/5000 | Loss: 3.0352
+Step 1730/5000 | Loss: 3.0615
+Step 1740/5000 | Loss: 3.1077
+Step 1750/5000 | Loss: 2.9044
+Step 1760/5000 | Loss: 3.0071
+Step 1770/5000 | Loss: 3.0628
+Step 1780/5000 | Loss: 3.0967
+Step 1790/5000 | Loss: 3.0362
+Step 1800/5000 | Loss: 3.0554
+Step 1810/5000 | Loss: 3.0442
+Step 1820/5000 | Loss: 3.0884
+Step 1830/5000 | Loss: 3.1702
+
+Epoch 12
+Step 1840/5000 | Loss: 3.0879
+Step 1850/5000 | Loss: 2.7645
+Step 1860/5000 | Loss: 2.7890
+Step 1870/5000 | Loss: 2.7894
+Step 1880/5000 | Loss: 2.8114
+Step 1890/5000 | Loss: 2.7541
+Step 1900/5000 | Loss: 2.8492
+Step 1910/5000 | Loss: 2.8088
+Step 1920/5000 | Loss: 2.7521
+Step 1930/5000 | Loss: 2.8303
+Step 1940/5000 | Loss: 2.8000
+Step 1950/5000 | Loss: 2.8730
+Step 1960/5000 | Loss: 2.7802
+Step 1970/5000 | Loss: 2.7654
+Step 1980/5000 | Loss: 2.8515
+Step 1990/5000 | Loss: 2.8348
+Step 2000/5000 | Loss: 2.8648
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_2000.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 2000
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd to say theAnd I will come.
+
+KING EDWARD IV:
+Go, Warwick, in all my friends, my lords.
+
+KING EDWARD IV:
+Thy tongue our sovereign, Warwick, for
+============================================================
+
+
+Epoch 13
+Step 2010/5000 | Loss: 2.6171
+Step 2020/5000 | Loss: 2.5776
+Step 2030/5000 | Loss: 2.5528
+Step 2040/5000 | Loss: 2.5177
+Step 2050/5000 | Loss: 2.5910
+Step 2060/5000 | Loss: 2.5501
+Step 2070/5000 | Loss: 2.5332
+Step 2080/5000 | Loss: 2.5750
+Step 2090/5000 | Loss: 2.6102
+Step 2100/5000 | Loss: 2.5528
+Step 2110/5000 | Loss: 2.4811
+Step 2120/5000 | Loss: 2.5216
+Step 2130/5000 | Loss: 2.6306
+Step 2140/5000 | Loss: 2.5590
+Step 2150/5000 | Loss: 2.6447
+Step 2160/5000 | Loss: 2.4945
+Step 2170/5000 | Loss: 2.5295
+
+Epoch 14
+Step 2180/5000 | Loss: 2.3642
+Step 2190/5000 | Loss: 2.2901
+Step 2200/5000 | Loss: 2.2658
+Step 2210/5000 | Loss: 2.3629
+Step 2220/5000 | Loss: 2.3256
+Step 2230/5000 | Loss: 2.3576
+Step 2240/5000 | Loss: 2.2889
+Step 2250/5000 | Loss: 2.3179
+Step 2260/5000 | Loss: 2.4228
+Step 2270/5000 | Loss: 2.3891
+Step 2280/5000 | Loss: 2.3473
+Step 2290/5000 | Loss: 2.2743
+Step 2300/5000 | Loss: 2.3726
+Step 2310/5000 | Loss: 2.3353
+Step 2320/5000 | Loss: 2.3153
+Step 2330/5000 | Loss: 2.3373
+
+Epoch 15
+Step 2340/5000 | Loss: 2.2523
+Step 2350/5000 | Loss: 2.1053
+Step 2360/5000 | Loss: 2.0128
+Step 2370/5000 | Loss: 2.0558
+Step 2380/5000 | Loss: 2.1258
+Step 2390/5000 | Loss: 2.1514
+Step 2400/5000 | Loss: 2.1072
+Step 2410/5000 | Loss: 2.1290
+Step 2420/5000 | Loss: 2.1333
+Step 2430/5000 | Loss: 2.1169
+Step 2440/5000 | Loss: 1.9867
+Step 2450/5000 | Loss: 2.0675
+Step 2460/5000 | Loss: 2.1327
+Step 2470/5000 | Loss: 2.1680
+Step 2480/5000 | Loss: 2.1413
+Step 2490/5000 | Loss: 2.1440
+Step 2500/5000 | Loss: 2.2658
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_2500.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 2500
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is Englishory'd and thy followers.
+A shepherd, my lords, for all the stood o'er you put
+The people to be a little true.
+
+PETRUCHIO:
+Go, madam, go with you; comfort not
+============================================================
+
+
+Epoch 16
+Step 2510/5000 | Loss: 2.0587
+Step 2520/5000 | Loss: 1.8442
+Step 2530/5000 | Loss: 1.9023
+Step 2540/5000 | Loss: 1.9894
+Step 2550/5000 | Loss: 1.8895
+Step 2560/5000 | Loss: 1.8573
+Step 2570/5000 | Loss: 1.8873
+Step 2580/5000 | Loss: 1.9570
+Step 2590/5000 | Loss: 1.8543
+Step 2600/5000 | Loss: 1.8412
+Step 2610/5000 | Loss: 1.9293
+Step 2620/5000 | Loss: 2.0099
+Step 2630/5000 | Loss: 2.0066
+Step 2640/5000 | Loss: 1.8904
+Step 2650/5000 | Loss: 1.8956
+Step 2660/5000 | Loss: 1.9054
+Step 2670/5000 | Loss: 1.9417
+
+Epoch 17
+Step 2680/5000 | Loss: 1.7260
+Step 2690/5000 | Loss: 1.6346
+Step 2700/5000 | Loss: 1.7462
+Step 2710/5000 | Loss: 1.6797
+Step 2720/5000 | Loss: 1.7025
+Step 2730/5000 | Loss: 1.6738
+Step 2740/5000 | Loss: 1.7742
+Step 2750/5000 | Loss: 1.7415
+Step 2760/5000 | Loss: 1.6805
+Step 2770/5000 | Loss: 1.7532
+Step 2780/5000 | Loss: 1.6755
+Step 2790/5000 | Loss: 1.7414
+Step 2800/5000 | Loss: 1.7755
+Step 2810/5000 | Loss: 1.7646
+Step 2820/5000 | Loss: 1.7840
+Step 2830/5000 | Loss: 1.7374
+
+Epoch 18
+Step 2840/5000 | Loss: 1.7151
+Step 2850/5000 | Loss: 1.4964
+Step 2860/5000 | Loss: 1.5333
+Step 2870/5000 | Loss: 1.5930
+Step 2880/5000 | Loss: 1.5370
+Step 2890/5000 | Loss: 1.5608
+Step 2900/5000 | Loss: 1.5655
+Step 2910/5000 | Loss: 1.4766
+Step 2920/5000 | Loss: 1.6271
+Step 2930/5000 | Loss: 1.5249
+Step 2940/5000 | Loss: 1.5579
+Step 2950/5000 | Loss: 1.4736
+Step 2960/5000 | Loss: 1.6162
+Step 2970/5000 | Loss: 1.5264
+Step 2980/5000 | Loss: 1.5791
+Step 2990/5000 | Loss: 1.5590
+Step 3000/5000 | Loss: 1.5617
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_3000.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 3000
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd,
+And tell my brother before my brother's will,
+I'll not be thine, by whom thou art:
+Why, but thou hast thy oath; and by thy point,
+For thou art the gentle queen hence to die
+============================================================
+
+
+Epoch 19
+Step 3010/5000 | Loss: 1.5271
+Step 3020/5000 | Loss: 1.3704
+Step 3030/5000 | Loss: 1.3483
+Step 3040/5000 | Loss: 1.3942
+Step 3050/5000 | Loss: 1.3820
+Step 3060/5000 | Loss: 1.3169
+Step 3070/5000 | Loss: 1.3910
+Step 3080/5000 | Loss: 1.3868
+Step 3090/5000 | Loss: 1.3869
+Step 3100/5000 | Loss: 1.3884
+Step 3110/5000 | Loss: 1.3609
+Step 3120/5000 | Loss: 1.4144
+Step 3130/5000 | Loss: 1.4062
+Step 3140/5000 | Loss: 1.3819
+Step 3150/5000 | Loss: 1.3419
+Step 3160/5000 | Loss: 1.4321
+Step 3170/5000 | Loss: 1.4687
+
+Epoch 20
+Step 3180/5000 | Loss: 1.3117
+Step 3190/5000 | Loss: 1.2670
+Step 3200/5000 | Loss: 1.2318
+Step 3210/5000 | Loss: 1.1703
+Step 3220/5000 | Loss: 1.2243
+Step 3230/5000 | Loss: 1.2341
+Step 3240/5000 | Loss: 1.2006
+Step 3250/5000 | Loss: 1.2318
+Step 3260/5000 | Loss: 1.2199
+Step 3270/5000 | Loss: 1.2460
+Step 3280/5000 | Loss: 1.2501
+Step 3290/5000 | Loss: 1.3037
+Step 3300/5000 | Loss: 1.2895
+Step 3310/5000 | Loss: 1.2434
+Step 3320/5000 | Loss: 1.2630
+Step 3330/5000 | Loss: 1.2434
+Step 3340/5000 | Loss: 1.2105
+
+Epoch 21
+Step 3350/5000 | Loss: 1.1262
+Step 3360/5000 | Loss: 1.1029
+Step 3370/5000 | Loss: 1.0422
+Step 3380/5000 | Loss: 1.1213
+Step 3390/5000 | Loss: 1.0448
+Step 3400/5000 | Loss: 1.0511
+Step 3410/5000 | Loss: 1.0801
+Step 3420/5000 | Loss: 1.1010
+Step 3430/5000 | Loss: 1.1042
+Step 3440/5000 | Loss: 1.0995
+Step 3450/5000 | Loss: 1.1306
+Step 3460/5000 | Loss: 1.1073
+Step 3470/5000 | Loss: 1.1321
+Step 3480/5000 | Loss: 1.1156
+Step 3490/5000 | Loss: 1.0969
+Step 3500/5000 | Loss: 1.0885
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_3500.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 3500
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd;
+And therefore, I cannot left me to learn the world,
+Were I am become the bloody serious of England.
+Then
+WARWICK:
+And so being so, my lord: her plain Clarence;
+The rest
+============================================================
+
+
+Epoch 22
+Step 3510/5000 | Loss: 1.1033
+Step 3520/5000 | Loss: 0.9306
+Step 3530/5000 | Loss: 0.9582
+Step 3540/5000 | Loss: 0.9563
+Step 3550/5000 | Loss: 1.0089
+Step 3560/5000 | Loss: 0.9638
+Step 3570/5000 | Loss: 0.9316
+Step 3580/5000 | Loss: 0.9563
+Step 3590/5000 | Loss: 1.0039
+Step 3600/5000 | Loss: 0.9742
+Step 3610/5000 | Loss: 0.9515
+Step 3620/5000 | Loss: 0.9547
+Step 3630/5000 | Loss: 0.9817
+Step 3640/5000 | Loss: 0.9630
+Step 3650/5000 | Loss: 0.9766
+Step 3660/5000 | Loss: 0.9551
+Step 3670/5000 | Loss: 1.0323
+
+Epoch 23
+Step 3680/5000 | Loss: 0.9097
+Step 3690/5000 | Loss: 0.8202
+Step 3700/5000 | Loss: 0.8153
+Step 3710/5000 | Loss: 0.7927
+Step 3720/5000 | Loss: 0.8226
+Step 3730/5000 | Loss: 0.8600
+Step 3740/5000 | Loss: 0.8474
+Step 3750/5000 | Loss: 0.8219
+Step 3760/5000 | Loss: 0.8635
+Step 3770/5000 | Loss: 0.8640
+Step 3780/5000 | Loss: 0.8417
+Step 3790/5000 | Loss: 0.8333
+Step 3800/5000 | Loss: 0.9111
+Step 3810/5000 | Loss: 0.8735
+Step 3820/5000 | Loss: 0.8678
+Step 3830/5000 | Loss: 0.8348
+Step 3840/5000 | Loss: 0.9073
+
+Epoch 24
+Step 3850/5000 | Loss: 0.7061
+Step 3860/5000 | Loss: 0.7278
+Step 3870/5000 | Loss: 0.7038
+Step 3880/5000 | Loss: 0.7330
+Step 3890/5000 | Loss: 0.7290
+Step 3900/5000 | Loss: 0.7457
+Step 3910/5000 | Loss: 0.7326
+Step 3920/5000 | Loss: 0.7388
+Step 3930/5000 | Loss: 0.7467
+Step 3940/5000 | Loss: 0.7180
+Step 3950/5000 | Loss: 0.7803
+Step 3960/5000 | Loss: 0.7250
+Step 3970/5000 | Loss: 0.7571
+Step 3980/5000 | Loss: 0.7646
+Step 3990/5000 | Loss: 0.7579
+Step 4000/5000 | Loss: 0.8004
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_4000.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 4000
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd and drink youry of sorrow;
+But that I owe for somehee to those duty,
+And these unIXot'st and many becomes to slay;
+And those that hath done a traitor to bear,
+The delicate
+============================================================
+
+
+Epoch 25
+Step 4010/5000 | Loss: 0.6931
+Step 4020/5000 | Loss: 0.6180
+Step 4030/5000 | Loss: 0.6562
+Step 4040/5000 | Loss: 0.6589
+Step 4050/5000 | Loss: 0.6251
+Step 4060/5000 | Loss: 0.5953
+Step 4070/5000 | Loss: 0.6399
+Step 4080/5000 | Loss: 0.6359
+Step 4090/5000 | Loss: 0.6742
+Step 4100/5000 | Loss: 0.6169
+Step 4110/5000 | Loss: 0.6451
+Step 4120/5000 | Loss: 0.6649
+Step 4130/5000 | Loss: 0.6579
+Step 4140/5000 | Loss: 0.6401
+Step 4150/5000 | Loss: 0.6636
+Step 4160/5000 | Loss: 0.6403
+Step 4170/5000 | Loss: 0.6558
+
+Epoch 26
+Step 4180/5000 | Loss: 0.6157
+Step 4190/5000 | Loss: 0.5435
+Step 4200/5000 | Loss: 0.5149
+Step 4210/5000 | Loss: 0.5485
+Step 4220/5000 | Loss: 0.5401
+Step 4230/5000 | Loss: 0.5195
+Step 4240/5000 | Loss: 0.5368
+Step 4250/5000 | Loss: 0.5894
+Step 4260/5000 | Loss: 0.5434
+Step 4270/5000 | Loss: 0.5420
+Step 4280/5000 | Loss: 0.5403
+Step 4290/5000 | Loss: 0.5649
+Step 4300/5000 | Loss: 0.5620
+Step 4310/5000 | Loss: 0.5799
+Step 4320/5000 | Loss: 0.5715
+Step 4330/5000 | Loss: 0.5717
+Step 4340/5000 | Loss: 0.5872
+
+Epoch 27
+Step 4350/5000 | Loss: 0.4776
+Step 4360/5000 | Loss: 0.4279
+Step 4370/5000 | Loss: 0.4857
+Step 4380/5000 | Loss: 0.4613
+Step 4390/5000 | Loss: 0.4779
+Step 4400/5000 | Loss: 0.4905
+Step 4410/5000 | Loss: 0.4669
+Step 4420/5000 | Loss: 0.4713
+Step 4430/5000 | Loss: 0.4884
+Step 4440/5000 | Loss: 0.4960
+Step 4450/5000 | Loss: 0.4737
+Step 4460/5000 | Loss: 0.4935
+Step 4470/5000 | Loss: 0.4742
+Step 4480/5000 | Loss: 0.4604
+Step 4490/5000 | Loss: 0.5131
+Step 4500/5000 | Loss: 0.5178
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_4500.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 4500
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd:
+If I remember no reason to shut our pride
+To lay theurse, 'twas this visage
+Against the imprison'st and madam.
+
+DUKE OF YORK:
+I do beseech
+============================================================
+
+
+Epoch 28
+Step 4510/5000 | Loss: 0.5059
+Step 4520/5000 | Loss: 0.3788
+Step 4530/5000 | Loss: 0.3961
+Step 4540/5000 | Loss: 0.4179
+Step 4550/5000 | Loss: 0.4038
+Step 4560/5000 | Loss: 0.4202
+Step 4570/5000 | Loss: 0.3988
+Step 4580/5000 | Loss: 0.4292
+Step 4590/5000 | Loss: 0.3859
+Step 4600/5000 | Loss: 0.4222
+Step 4610/5000 | Loss: 0.4031
+Step 4620/5000 | Loss: 0.4106
+Step 4630/5000 | Loss: 0.4227
+Step 4640/5000 | Loss: 0.4078
+Step 4650/5000 | Loss: 0.4356
+Step 4660/5000 | Loss: 0.4334
+Step 4670/5000 | Loss: 0.4474
+
+Epoch 29
+Step 4680/5000 | Loss: 0.3922
+Step 4690/5000 | Loss: 0.3234
+Step 4700/5000 | Loss: 0.3268
+Step 4710/5000 | Loss: 0.3521
+Step 4720/5000 | Loss: 0.3471
+Step 4730/5000 | Loss: 0.3675
+Step 4740/5000 | Loss: 0.3802
+Step 4750/5000 | Loss: 0.3452
+Step 4760/5000 | Loss: 0.3327
+Step 4770/5000 | Loss: 0.3709
+Step 4780/5000 | Loss: 0.3835
+Step 4790/5000 | Loss: 0.3464
+Step 4800/5000 | Loss: 0.3607
+Step 4810/5000 | Loss: 0.3754
+Step 4820/5000 | Loss: 0.3456
+Step 4830/5000 | Loss: 0.3852
+Step 4840/5000 | Loss: 0.3749
+
+Epoch 30
+Step 4850/5000 | Loss: 0.3323
+Step 4860/5000 | Loss: 0.2897
+Step 4870/5000 | Loss: 0.3138
+Step 4880/5000 | Loss: 0.2881
+Step 4890/5000 | Loss: 0.2803
+Step 4900/5000 | Loss: 0.3290
+Step 4910/5000 | Loss: 0.3236
+Step 4920/5000 | Loss: 0.2896
+Step 4930/5000 | Loss: 0.3169
+Step 4940/5000 | Loss: 0.2886
+Step 4950/5000 | Loss: 0.3367
+Step 4960/5000 | Loss: 0.3214
+Step 4970/5000 | Loss: 0.3184
+Step 4980/5000 | Loss: 0.3242
+Step 4990/5000 | Loss: 0.3256
+Step 5000/5000 | Loss: 0.3271
+
+💾 Saving checkpoint to checkpoints/checkpoint_step_5000.pt
+✅ Checkpoint saved!
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 5000
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English'd by the realm shows,
+And everyull o'er full of England's war.
+
+isICHARD:
+Away, away. Come, cousin the king is dead.
+
+KING LEWIS XI:
+Spe
+============================================================
+
+
+💾 Saving final model to checkpoints/final_model.pt
+✅ Training complete! Final model saved.
+
+🔮==========================================================🔮
+MODEL GENERATION TEST - Step 5000
+============================================================
+Prompt: "What is English"
+------------------------------------------------------------
+Generated: What is English quarter
+To frame of the people to himself.
+
+CAMILLO:
+God and your noble lord,
+She does do much need on't.
+
+LEONTES:
+His company.
+
+PAULINA:
+You
+============================================================
+
+
+============================================================
+ARCHITECTURE VERIFICATION
+============================================================
+
+============================================================
+ARCHITECTURE VERIFICATION
+============================================================
+
+Loading official model: HuggingFaceTB/SmolLM2-135M
+config.json: 100%|█████████████████████████████████████████████████████████████████████████| 704/704 [00:00<00:00, 1.39MB/s]
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+model.safetensors: 100%|█████████████████████████████████████████████████████████████████| 269M/269M [00:53<00:00, 5.03MB/s]
+generation_config.json: 100%|███████████████████████████████████████████████████████████████| 111/111 [00:00<00:00, 350kB/s]
+
+Custom model parameters: 364
+Official model parameters: 273
+
+------------------------------------------------------------
+PARAMETER COMPARISON
+------------------------------------------------------------
+
+Matching parameters: 1
+Only in custom: 363
+Only in official: 272
+
+Parameters only in custom model:
+  - embed_tokens.weight
+  - layers.0.attention.k_proj.weight
+  - layers.0.attention.o_proj.weight
+  - layers.0.attention.q_proj.weight
+  - layers.0.attention.rotary_emb.inv_freq
+  - layers.0.attention.v_proj.weight
+  - layers.0.input_layernorm.bias
+  - layers.0.input_layernorm.weight
+  - layers.0.mlp.down_proj.weight
+  - layers.0.mlp.gate_proj.weight
+  ... and 353 more
+
+Parameters only in official model:
+  - model.embed_tokens.weight
+  - model.layers.0.input_layernorm.weight
+  - model.layers.0.mlp.down_proj.weight
+  - model.layers.0.mlp.gate_proj.weight
+  - model.layers.0.mlp.up_proj.weight
+  - model.layers.0.post_attention_layernorm.weight
+  - model.layers.0.self_attn.k_proj.weight
+  - model.layers.0.self_attn.o_proj.weight
+  - model.layers.0.self_attn.q_proj.weight
+  - model.layers.0.self_attn.v_proj.weight
+  ... and 262 more
+
+------------------------------------------------------------
+WEIGHT LOADING TEST
+------------------------------------------------------------
+
+Missing keys: 272
+Unexpected keys: 363
+
+⚠️ PARTIAL MATCH
+Some parameters don't align. Check the key names above.
+
+============================================================
+NOTES:
+============================================================
+
+1. Training for 5000 steps with checkpoints every 500 steps
+2. Checkpoints saved to 'checkpoints/' directory
+3. Each checkpoint includes: model weights, optimizer state, step number
+4. Final model saved as 'checkpoints/final_model.pt'
+5. After training, architecture is verified against SmolLM2-135M
+
+To resume training from a checkpoint:
+    model, checkpoint = load_checkpoint(model, 'checkpoints/checkpoint_step_500.pt')
+    
+To use the trained model:
+    model = CustomSmolLM(config)
+    model.load_state_dict(torch.load('checkpoints/final_model.pt')['model_state_dict'])

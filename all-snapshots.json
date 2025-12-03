@@ -1,0 +1,91 @@
+[]
+[]
+[]
+[]
+[]
+[]
+[]
+[]
+[]
+[]
+[
+    {
+        "Tags": [
+            {
+                "Key": "cost-centre",
+                "Value": "erav4"
+            }
+        ],
+        "StorageTier": "standard",
+        "TransferType": "standard",
+        "CompletionTime": "2025-10-02T05:24:04.908000+00:00",
+        "FullSnapshotSizeInBytes": 4672978944,
+        "SnapshotId": "snap-0b3187a9c9c914958",
+        "VolumeId": "vol-0a41ccc896a8b6d7c",
+        "State": "completed",
+        "StartTime": "2025-10-02T05:19:46.216000+00:00",
+        "Progress": "100%",
+        "OwnerId": "537907620791",
+        "Description": "Created by CreateImage(i-015564ae13f7095c5) for ami-032631b69bc857892",
+        "VolumeSize": 8,
+        "Encrypted": false,
+        "Region": "eu-west-1"
+    }
+]
+[]
+[]
+[]
+[]
+[
+    {
+        "Tags": [
+            {
+                "Key": "project",
+                "Value": "erav4"
+            }
+        ],
+        "StorageTier": "standard",
+        "TransferType": "standard",
+        "CompletionTime": "2025-10-26T06:10:47.040000+00:00",
+        "FullSnapshotSizeInBytes": 42408083456,
+        "SnapshotId": "snap-05e16b8ae8cab15df",
+        "VolumeId": "vol-01e23c0056a09473c",
+        "State": "completed",
+        "StartTime": "2025-10-26T06:08:22.314000+00:00",
+        "Progress": "100%",
+        "OwnerId": "537907620791",
+        "Description": "Created by CreateImage(i-01cbb76c4f262b37d) for ami-0cc0caf8555831ce4",
+        "VolumeSize": 40,
+        "Encrypted": false,
+        "Region": "us-east-1"
+    },
+    {
+        "Tags": [
+            {
+                "Key": "project",
+                "Value": "erav4"
+            },
+            {
+                "Key": "Name",
+                "Value": "latest"
+            }
+        ],
+        "StorageTier": "standard",
+        "TransferType": "standard",
+        "CompletionTime": "2025-11-09T13:19:47.036000+00:00",
+        "FullSnapshotSizeInBytes": 409404440576,
+        "SnapshotId": "snap-0db6642128caaee4c",
+        "VolumeId": "vol-029e937e578470342",
+        "State": "completed",
+        "StartTime": "2025-11-09T13:18:10.799000+00:00",
+        "Progress": "100%",
+        "OwnerId": "537907620791",
+        "Description": "post-training.",
+        "VolumeSize": 400,
+        "Encrypted": false,
+        "Region": "us-east-1"
+    }
+]
+[]
+[]
+[]
