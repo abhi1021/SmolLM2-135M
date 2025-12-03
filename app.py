@@ -15,7 +15,12 @@ MODEL_FILENAME = "final.pt" # Using the stripped version
 
 print("Downloading model weights from Hub...")
 try:
-    MODEL_PATH = hf_hub_download(repo_id=MODEL_REPO_ID, filename=MODEL_FILENAME)
+    if os.path.exists("checkpoints/final.pt"):
+        MODEL_PATH = "checkpoints/final.pt"
+        print("File exists...")
+    else:
+        print("Getting remote..")
+        MODEL_PATH = hf_hub_download(repo_id=MODEL_REPO_ID, filename=MODEL_FILENAME)
     print(f"✅ Model downloaded to {MODEL_PATH}")
 except Exception as e:
     print(f"⚠️ Could not download model: {e}")
@@ -29,9 +34,17 @@ model = CustomSmolLM(config)
 
 # Load weights
 if os.path.exists(MODEL_PATH):
-    state_dict = torch.load(MODEL_PATH, map_location=DEVICE)
-    model.load_state_dict(state_dict)
-    print("✅ Model weights loaded successfully")
+    checkpoint = torch.load(MODEL_PATH, map_location=DEVICE)
+
+    # Handle both checkpoint format and direct state_dict format
+    if 'model_state_dict' in checkpoint:
+        # Checkpoint format (includes step, epoch, optimizer_state_dict, etc.)
+        model.load_state_dict(checkpoint['model_state_dict'])
+        print(f"✅ Model weights loaded successfully from step {checkpoint.get('step', 'unknown')}")
+    else:
+        # Direct state_dict format
+        model.load_state_dict(checkpoint)
+        print("✅ Model weights loaded successfully")
 else:
     print(f"⚠️ Warning: {MODEL_PATH} not found. Running with random weights.")
 
